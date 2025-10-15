@@ -4,7 +4,6 @@ const GameBoard = (() => {
 })
 
 
-let win = 0;
 
 
 
@@ -20,9 +19,9 @@ const player2 = (() => {
     return {name, marker};
 })();
 
+
+
 function checkturn() {
-    
-    
         if (turn = player1) {
             turn = player2;
         }else{
@@ -30,9 +29,11 @@ function checkturn() {
         }
     }
 
-console.log(player1);
-console.log(player2);
+   let turn = player1
 
+
+const dialog = documnet.querySelector("dialog");
+const close = document.querySelector("closeBtn");
 
 
 
@@ -52,8 +53,13 @@ if (
     (board[0] !== "" && board[0] === board[4] && board[4] === board[8]) || 
     (board[2] !== "" && board[2] === board[4] && board[4] === board[6])    
 ) {
-    win = 1
+  
     winner.textContent = "We have a winner";
+    const reset = () => board.fill("");
+    dialog.showModal();
+    close.addEventListener("click", () => {
+        dialog.close();
+    })
 }
 
 const buttons = document.querySelectorAll('.btn');
@@ -62,5 +68,7 @@ buttons.forEach(button => {
         const index = button.dataset.index;
         board[index] = turn.marker;
         button.textContent = board[index];
+        checkturn();
+        
     })
 })
