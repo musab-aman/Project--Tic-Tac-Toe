@@ -1,7 +1,7 @@
 const GameBoard = (() => {
      let board = ["", "", "", "", "", "", "", "", ""]; 
     return {board};
-})
+})();
 
 
 
@@ -14,15 +14,15 @@ const player1 = (() => {
 })();
 
 const player2 = (() => {
-    let name = prompt("Player number 1 Enter your name:");
-    let marker = "x";
+    let name = prompt("Player number 2 Enter your name:");
+    let marker = "O";
     return {name, marker};
 })();
 
 
 
 function checkturn() {
-        if (turn = player1) {
+        if (turn === player1) {
             turn = player2;
         }else{
             turn = player1;
@@ -32,35 +32,35 @@ function checkturn() {
    let turn = player1
 
 
-const dialog = documnet.querySelector("dialog");
-const close = document.querySelector("closeBtn");
+const dialog = document.querySelector("dialog");
+const close = document.querySelector("#closeBtn");
 
-
+const reset = () => board.fill("");
 
 const board = GameBoard.board; 
 
-const winner = document.querySelector(".winner");
 
-if (
-    (board[0] !== "" && board[0] === board[1] && board[1] === board[2]) || 
-    (board[3] !== "" && board[3] === board[4] && board[4] === board[5]) || 
-    (board[6] !== "" && board[6] === board[7] && board[7] === board[8]) || 
-    
-    (board[0] !== "" && board[0] === board[3] && board[3] === board[6]) || 
-    (board[1] !== "" && board[1] === board[4] && board[4] === board[7]) || 
-    (board[2] !== "" && board[2] === board[5] && board[5] === board[8]) || 
-    
-    (board[0] !== "" && board[0] === board[4] && board[4] === board[8]) || 
-    (board[2] !== "" && board[2] === board[4] && board[4] === board[6])    
-) {
-  
-    winner.textContent = "We have a winner";
-    const reset = () => board.fill("");
-    dialog.showModal();
-    close.addEventListener("click", () => {
-        dialog.close();
-    })
+
+function checkWinner() {
+    if (
+        (board[0] !== "" && board[0] === board[1] && board[1] === board[2]) || 
+        (board[3] !== "" && board[3] === board[4] && board[4] === board[5]) || 
+        (board[6] !== "" && board[6] === board[7] && board[7] === board[8]) || 
+        (board[0] !== "" && board[0] === board[3] && board[3] === board[6]) || 
+        (board[1] !== "" && board[1] === board[4] && board[4] === board[7]) || 
+        (board[2] !== "" && board[2] === board[5] && board[5] === board[8]) || 
+        (board[0] !== "" && board[0] === board[4] && board[4] === board[8]) || 
+        (board[2] !== "" && board[2] === board[4] && board[4] === board[6])
+    ) {
+       
+        board.fill("");
+        dialog.showModal();
+        close.addEventListener("click", () => {
+            dialog.close();
+        });
+    }
 }
+
 
 const buttons = document.querySelectorAll('.btn');
 buttons.forEach(button => {
@@ -69,6 +69,7 @@ buttons.forEach(button => {
         board[index] = turn.marker;
         button.textContent = board[index];
         checkturn();
+        checkWinner();
         
     })
 })
