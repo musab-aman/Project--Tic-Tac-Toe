@@ -1,0 +1,36 @@
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+  font-family: 'Roboto', Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #1f2937;
+  margin: 0px 0px  0px;
+  padding: 10px 0 10px 0;
+  font-size: 48px;
+  color: #f9faf8;
+  font-weight: 900;
+  width: 100vw;
+   
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    
+}
+.xo {
+width: 270px;
+margin-top: 200px;
+}
+button {
+
+height: 70px;
+width: 70px;
+}
+
